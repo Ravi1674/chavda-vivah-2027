@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="gu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ridhamba & Savansinh Shubh Vivah</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati:wght@500;600;700;800;900&family=Hind+Vadodara:wght@400;500;600;700&family=Rasa:ital,wght@1,500;1,600&display=swap">
+<style>
+/* Layout: one long scrolling story. Dark emerald "night" scenes alternate with ivory "day" scenes; every scene animates in as it arrives. Single deliberate look. */
+:root{
+  --night:#06281D; --night3:#0F4A37;
+  --ivory:#FBF6EC; --ivory2:#F3E8D4;
+  --emerald:#0F5A43; --rani:#B8155A; --rani-lt:#F28AB4; --gold:#B8862E; --gold-lt:#EBC774; --marigold:#F4A51C;
+  --ink:#2E2422; --muted:#6E5A52; --cream:#FFF4E0; --line:#DCC59A;
+  --f-disp:'Noto Serif Gujarati','Hind Vadodara',serif;
+  --f-body:'Hind Vadodara','Noto Sans Gujarati',sans-serif;
+  --f-it:'Rasa','Noto Serif Gujarati',serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--cream);font-family:var(--f-body);overflow-x:hidden}
+body.locked{overflow:hidden;height:100%}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--marigold),var(--rani-lt));z-index:40}
+
+/* ---------- palace doors ---------- */
+#doors{position:fixed;inset:0;z-index:50;perspective:1600px;display:flex;background:radial-gradient(ellipse at 50% 40%,#FFE2A0 0,#F4A51C 18%,#7A2A10 46%,#1B0B05 80%)}
+.door{position:relative;flex:1;height:100%;transition:transform 2.2s cubic-bezier(.5,0,.2,1);
+  background:
+    radial-gradient(circle,#F1CF7C 0 2.5px,#9C6A1E 3px 3.6px,transparent 4px) 0 0/34px 34px,
+    linear-gradient(90deg,rgba(0,0,0,.25),transparent 12%,transparent 88%,rgba(0,0,0,.25)),
+    linear-gradient(180deg,#7E1638,#5E0E28);
+  box-shadow:inset 0 0 0 10px #4A0A1F,inset 0 0 0 13px #D7A84E,inset 0 0 60px rgba(0,0,0,.5)}
+.door.l{transform-origin:0 50%}
+.door.r{transform-origin:100% 50%}
+.door .panel{position:absolute;left:14%;right:14%;top:18%;bottom:12%;border:2px solid #D7A84E;border-radius:50% 50% 6px 6px/22% 22% 6px 6px;
+  background:radial-gradient(ellipse at 50% 30%,rgba(255,210,120,.18),transparent 60%),repeating-linear-gradient(45deg,rgba(215,168,78,.14) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(215,168,78,.14) 0 2px,transparent 2px 14px)}
+.door .knob{position:absolute;top:55%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF0B8,#C9932E 55%,#6E4A12);box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.door.l .knob{right:16px}.door.r .knob{left:16px}
+.door .knob::after{content:"";position:absolute;left:3px;top:20px;width:20px;height:26px;border:3px solid #C9932E;border-top:0;border-radius:0 0 12px 12px}
+#doors.open .door.l{transform:rotateY(-108deg)}
+#doors.open .door.r{transform:rotateY(108deg)}
+#doors.open{pointer-events:none;animation:doorsgone .8s ease 2s forwards}
+@keyframes doorsgone{to{opacity:0;visibility:hidden}}
+.door-ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:3;text-align:center;color:var(--gold-lt);transition:opacity .5s;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#doors.open .door-ui{opacity:0}
+.door-ui .om{font:600 15px/1.4 var(--f-body)}
+.door-ui .big{font:800 clamp(40px,11vw,64px)/1.15 var(--f-disp);color:#FFE7A6;text-shadow:0 2px 0 #5E0E28,0 0 30px rgba(255,200,90,.6)}
+.door-ui .who{font:600 17px/1.4 var(--f-body);color:#FFE7C9}
+.knock{margin-top:12px;font:700 17px/1 var(--f-body);color:#5E0E28;background:linear-gradient(180deg,#FFE7A6,#E2B04A);border:0;border-radius:999px;padding:16px 30px;cursor:pointer;box-shadow:0 0 0 4px rgba(255,231,166,.25),0 10px 30px rgba(0,0,0,.4);animation:pulse 1.8s ease-in-out infinite}
+.knock:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(255,231,166,0),0 10px 30px rgba(0,0,0,.4)}}
+
+/* ---------- shared scene styles ---------- */
+section{position:relative;overflow:hidden;padding-block:84px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:560px;margin:0 auto;position:relative;z-index:2;text-align:center}
+.night{background:radial-gradient(ellipse at 50% 0,var(--night3),var(--night) 70%);color:var(--cream)}
+.day{background:linear-gradient(180deg,var(--ivory),var(--ivory2));color:var(--ink)}
+h1,h2,h3{font-family:var(--f-disp);margin:0;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(30px,8vw,40px);line-height:1.25}
+.night h2{color:var(--gold-lt)} .day h2{color:var(--emerald)}
+.eyebrow{font:700 13px/1.4 var(--f-body);letter-spacing:.5px;color:var(--rani);display:inline-flex;align-items:center;gap:10px}
+.night .eyebrow{color:var(--rani-lt)}
+.eyebrow::before,.eyebrow::after{content:"";width:30px;height:1px;background:currentColor;opacity:.6}
+.orn{display:block;margin:14px auto;width:120px;height:14px}
+.muted{opacity:.75}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font:600 14.5px/1 var(--f-body);text-decoration:none;cursor:pointer;border:1px solid currentColor;transition:transform .2s}
+.night .btn{color:var(--gold-lt)} .day .btn{color:var(--emerald)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+.btn svg{width:16px;height:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+
+/* reveal on scroll: visible by default; JS hides only what is still below the fold */
+.rv{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.pre{opacity:0;transform:translateY(34px)}
+.rv.from-l.pre{transform:translateX(-60px) rotate(-3deg)}
+.rv.from-r.pre{transform:translateX(60px) rotate(3deg)}
+.rv.zoom.pre{transform:scale(.7)}
+
+/* garland across the top of night scenes */
+.garland{position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none;z-index:1}
+.garland .rope{position:absolute;left:-10px;right:-10px;top:-4px;height:14px;background:radial-gradient(circle,#F4A51C 0 5px,#E07A0E 5.5px 6.5px,transparent 7px) 0 0/14px 14px repeat-x}
+.garland .drop{position:absolute;top:8px;width:10px;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite alternate;
+  background:radial-gradient(circle,#F4A51C 0 3.5px,#E07A0E 4px 4.8px,transparent 5.2px) 0 0/10px 10px repeat-y}
+.garland .drop:nth-child(3n){background-image:radial-gradient(circle,#FFF3D6 0 3.5px,#E9D9B4 4px 4.8px,transparent 5.2px)}
+.garland .drop::after{content:"";position:absolute;left:1px;bottom:-11px;width:8px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--rani)}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px}
+.hero .wrap{width:100%}
+.mandala{position:absolute;left:50%;top:44%;width:min(760px,170vw);aspect-ratio:1;translate:-50% -50%;opacity:.22;animation:spin 90s linear infinite;z-index:0}
+@keyframes spin{to{rotate:360deg}}
+.halo{position:relative;width:170px;height:170px;margin:0 auto;display:grid;place-items:center}
+.halo::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,90,.55),rgba(255,200,90,0) 65%);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.15);opacity:.7}}
+.halo img{position:relative;width:132px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.hero .om{font:600 15px/1.5 var(--f-body);color:var(--rani-lt);margin-top:10px}
+.title{font:900 clamp(54px,15vw,92px)/1.15 var(--f-disp);margin-top:6px;display:flex;gap:.25em;justify-content:center;flex-wrap:wrap}
+.title span{display:inline-block;color:#FFE3A0;background:linear-gradient(100deg,#FFE7A6 20%,#FFF8E0 40%,#E2B04A 60%,#FFE7A6 80%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both,shine 5s linear 1.5s infinite}
+.title span:nth-child(2){animation-delay:.25s,1.75s}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.9);filter:blur(6px)}}
+@keyframes shine{to{background-position:-250% 0}}
+.pairs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:26px}
+.pair{display:flex;flex-direction:column;gap:2px}
+.pair .g{font:700 clamp(19px,5.4vw,24px)/1.3 var(--f-disp);color:var(--cream)}
+.pair .b{font:700 clamp(19px,5.4vw,24px)/1.3 var(--f-disp);color:var(--rani-lt)}
+.pair .s{font:500 16px/1 var(--f-it);font-style:italic;color:var(--gold-lt)}
+.pair .d{margin-top:8px;font:600 13.5px/1.3 var(--f-body);color:var(--gold-lt);border:1px solid rgba(235,199,116,.45);border-radius:999px;padding:6px 10px 4px;align-self:center}
+.amp{width:1px;align-self:stretch;background:linear-gradient(transparent,var(--gold-lt),transparent)}
+.scrollhint{margin-top:40px;display:inline-flex;flex-direction:column;align-items:center;gap:4px;color:var(--gold-lt);font:600 13px/1 var(--f-body);text-decoration:none;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* ---------- invitation letter + countdown ---------- */
+.letter{margin-top:18px;font:500 17px/1.85 var(--f-body);color:var(--ink)}
+.letter b{color:var(--emerald)}
+.letter .jm{color:var(--rani)}
+.invoc{font:600 14px/1.6 var(--f-body);color:var(--rani)}
+.kalash{width:86px;height:92px;display:block;margin:16px auto 4px}
+.kalash g{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.count div{background:var(--emerald);color:var(--cream);border-radius:14px;padding:14px 4px 10px;box-shadow:0 10px 24px rgba(15,90,67,.25);position:relative;overflow:hidden;perspective:300px}
+.count b{display:block;font:800 clamp(28px,8vw,38px)/1.1 var(--f-disp);font-variant-numeric:tabular-nums;color:#FFE7A6}
+.count b.tick{animation:flip .45s ease}
+@keyframes flip{from{transform:rotateX(90deg);opacity:.2}}
+.count span{display:block;margin-top:6px;font:600 12.5px/1 var(--f-body);color:var(--gold-lt)}
+.countlab{margin-top:30px;font:700 15px/1.4 var(--f-body);color:var(--rani)}
+
+/* ---------- wedding scenes ---------- */
+.wed .stage{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:26px}
+.person{padding:22px 10px 18px;border-radius:120px 120px 16px 16px;border:1px solid rgba(235,199,116,.5);background:rgba(255,255,255,.04)}
+.person .who{font:800 clamp(22px,6.4vw,30px)/1.25 var(--f-disp)}
+.person .par{margin-top:8px;font:500 12.5px/1.5 var(--f-body);opacity:.85}
+.bride .who{color:var(--rani-lt)} .groom .who{color:#FFE7A6}
+.knot{width:56px;height:120px}
+.knot path.th{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s ease .6s}
+.knot.on path.th{stroke-dashoffset:0}
+.knot .heart{transform-origin:28px 60px;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) 1.8s}
+.knot.on .heart{transform:scale(1)}
+.bigdate{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:30px}
+.bigdate .n{font:900 clamp(64px,18vw,96px)/1.1 var(--f-disp);color:#FFE7A6}
+.bigdate .side{font:600 15px/1.5 var(--f-body);color:var(--gold-lt);text-align:left}
+.bigdate .side:first-child{text-align:right}
+.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.times > div{border-radius:16px;padding:14px 10px;background:rgba(255,231,166,.08);border:1px solid rgba(235,199,116,.35)}
+.times .l{font:700 13px/1.3 var(--f-body);color:var(--rani-lt)}
+.times .v{margin-top:4px;font:700 17px/1.3 var(--f-body);color:var(--cream)}
+.place{margin-top:22px}
+.place .l{font:700 13px/1.3 var(--f-body);color:var(--rani-lt)}
+.place .v{font:700 20px/1.4 var(--f-disp);color:#FFE7A6}
+.place .a{font:500 14.5px/1.5 var(--f-body);opacity:.85}
+.elephants{display:flex;justify-content:space-between;position:absolute;left:0;right:0;bottom:14px;padding-inline:4%;pointer-events:none;z-index:1}
+.elephants .el{width:min(120px,26vw)}
+.elephants .el:last-child{transform:scaleX(-1)}
+.elephants svg{width:100%;height:auto;display:block;animation:walk 3.2s ease-in-out infinite}
+@keyframes walk{50%{transform:translateY(-4px) rotate(-1.5deg)}}
+
+/* ---------- ceremonies ---------- */
+.tl{margin-top:30px;text-align:left;position:relative;display:flex;flex-direction:column;gap:26px}
+.tl::before{content:"";position:absolute;left:31px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl .grow{position:absolute;left:31px;top:10px;width:2px;height:calc(100% - 20px);background:linear-gradient(var(--rani),var(--marigold));transform-origin:0 0;transform:scaleY(var(--p,1))}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;position:relative}
+.ico{width:64px;height:64px;border-radius:50%;background:var(--ivory);border:2px solid var(--gold);display:grid;place-items:center;box-shadow:0 8px 20px rgba(184,134,46,.25);position:relative;z-index:1}
+.ico svg{width:40px;height:40px;overflow:visible}
+.ev h3{font-weight:800;font-size:22px;color:var(--emerald)}
+.ev .when{font:700 15px/1.5 var(--f-body);color:var(--rani);margin-top:2px}
+.ev .where{font:500 14.5px/1.5 var(--f-body);color:var(--muted)}
+.ev .note{margin-top:8px;font:500 14.5px/1.65 var(--f-body);color:var(--ink);background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.dhol{transform-origin:20px 20px;animation:beat .6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.1) rotate(-5deg)}}
+.dl,.dr{transform-origin:20px 34px;animation:clack 1s ease-in-out infinite}
+.dr{animation-name:clack2}
+@keyframes clack{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(4deg)}}
+@keyframes clack2{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-4deg)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .8s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(.88,1.1)}to{transform:scale(1.08,.92)}}
+.mandap{animation:float 3s ease-in-out infinite}
+
+/* ---------- tahuko ---------- */
+.quote{font:600 clamp(20px,5.6vw,26px)/1.7 var(--f-it);font-style:italic;color:#FFE7A6;margin-top:22px}
+.quote .w{display:inline-block;transition:opacity .5s,transform .5s,filter .5s;transition-delay:calc(var(--i)*70ms)}
+.quote.pre .w{opacity:0;transform:translateY(12px);filter:blur(4px)}
+.kids{margin-top:18px;font:500 15px/1.6 var(--f-body);color:var(--rani-lt)}
+.bfly{position:absolute;left:0;top:0;width:34px;height:34px;z-index:1;offset-rotate:auto;animation:fly 14s linear infinite}
+.bfly .w1,.bfly .w2{transform-origin:17px 17px;animation:flap .25s ease-in-out infinite alternate}
+.bfly .w2{animation-delay:.12s}
+@keyframes flap{to{transform:scaleX(.3)}}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+
+/* ---------- painted art (public-domain Indian paintings) ---------- */
+.paint{position:absolute;pointer-events:none;z-index:1;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
+.banana{bottom:-6px;width:min(230px,40vw);transform-origin:50% 100%;animation:breeze 5s ease-in-out infinite alternate}
+.banana.l{left:-46px}
+.banana.r{right:-46px;scale:-1 1;animation-delay:-2.5s}
+@keyframes breeze{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.sprig{top:-24px;width:min(120px,24vw);transform-origin:50% 0;animation:breeze 4s ease-in-out infinite alternate;z-index:2}
+.sprig.l{left:-10px}.sprig.r{right:-10px;scale:-1 1;animation-delay:-1.7s}
+.pond{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;pointer-events:none;background:linear-gradient(transparent,rgba(120,190,170,.14))}
+.pond img{position:absolute;bottom:18px;width:min(64px,14vw);animation:bobl 3.4s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+.pond i{position:absolute;bottom:12px;width:100px;height:20px;margin-left:-18px;border:1.5px solid rgba(235,199,116,.55);border-radius:50%;animation:ripple 3.4s ease-out infinite}
+.day .pond i{border-color:rgba(184,134,46,.5)}
+@keyframes bobl{50%{transform:translateY(-7px) rotate(4deg)}}
+@keyframes ripple{from{transform:scale(.3);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.halo::after{content:"";position:absolute;inset:-60px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,120,.22) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 30s linear infinite;z-index:-1}
+.walk{position:relative;width:min(340px,78vw);margin:34px auto 0;transform:translateX(calc((1 - var(--w,1)) * var(--dir,-1) * 90vw))}
+.walk img{display:block;width:100%;animation:stride 1.1s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.walk.mirror img{scale:-1 1}
+.walk::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:14px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(6px);z-index:-1}
+@keyframes stride{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-5px) rotate(.8deg)}}
+.parrot{right:3%;top:26px;width:min(150px,30vw);transform-origin:40% 90%;animation:perch 4s ease-in-out infinite;z-index:3}
+@keyframes perch{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-7deg) translateY(-4px)}72%{transform:rotate(4deg)}80%{transform:translateY(-14px) rotate(-3deg)}88%{transform:translateY(0)}}
+.drift{position:absolute;bottom:-160px;width:min(90px,18vw);opacity:.32;animation:rise2 linear infinite;pointer-events:none;z-index:0}
+@keyframes rise2{to{transform:translateY(calc(-100vh - 900px)) rotate(200deg)}}
+
+/* music toggle */
+.music{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;width:52px;height:52px;border-radius:50%;border:1px solid rgba(235,199,116,.7);background:rgba(6,40,29,.85);color:var(--gold-lt);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+.music:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+.music .eq{display:flex;gap:3px;align-items:flex-end;height:18px}
+.music .eq i{width:3px;height:6px;background:currentColor;border-radius:2px}
+.music.on .eq i{animation:eq .9s ease-in-out infinite}
+.music.on .eq i:nth-child(2){animation-delay:-.3s}.music.on .eq i:nth-child(3){animation-delay:-.6s}.music.on .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{50%{height:18px}}
+.music .off{position:absolute;width:30px;height:2px;background:currentColor;rotate:-45deg}
+.music.on .off{display:none}
+
+/* ---------- blessings / family ---------- */
+.diyarow{display:flex;justify-content:center;gap:22px;margin:16px 0 6px}
+.diyarow svg{width:44px;height:44px;overflow:visible}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:14px;font:500 15px/1.5 var(--f-body)}
+.names span{transition:opacity .6s,transform .6s;transition-delay:calc(var(--i,0)*60ms)}
+.names.pre span{opacity:0;transform:translateY(10px)}
+.names.one{grid-template-columns:1fr}
+.card{border-radius:18px;padding:18px 16px;margin-top:22px;background:rgba(255,255,255,.65);border:1px solid var(--line);box-shadow:0 14px 30px rgba(110,90,82,.12)}
+.card h3{font-size:20px;font-weight:800;color:var(--rani)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px;text-align:center}
+.two .l{font:700 14px/1.4 var(--f-body);color:var(--emerald)}
+.two > div{font:500 14.5px/1.6 var(--f-body)}
+
+/* ---------- finale ---------- */
+.finale{min-height:80vh;display:flex;align-items:center}
+.finale .wrap{width:100%}
+.shower{margin-top:26px;font:700 17px/1 var(--f-body);color:#5E0E28;background:linear-gradient(180deg,#FFE7A6,#E2B04A);border:0;border-radius:999px;padding:16px 26px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.shower:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.phone{user-select:all;font-weight:700}
+.foot{margin-top:34px;font:500 14px/1.6 var(--f-body);opacity:.85}
+
+@media (max-width:440px){
+  .pairs{grid-template-columns:1fr}.amp{height:1px;width:60%;justify-self:center;background:linear-gradient(90deg,transparent,var(--gold-lt),transparent)}
+  .wed .stage{grid-template-columns:1fr}.knot{transform:rotate(90deg);margin:-34px auto}
+  .names,.two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv.pre,.quote.pre .w,.names.pre span{opacity:1!important;transform:none!important;filter:none!important}
+  .knot path.th{stroke-dashoffset:0}.knot .heart{transform:scale(1)}
+  .walk{transform:none!important}.drift{display:none}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<div class="progress" id="prog"></div>
+<audio id="tune" src="assets/vivah_tune.mp4" loop preload="auto"></audio>
+<button class="music" id="music" aria-label="સંગીત ચાલુ / બંધ" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="off" aria-hidden="true"></span></button>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- palace doors -->
+<div id="doors">
+  <div class="garland" data-drops="13" style="z-index:4"></div>
+  <div class="door l"><div class="panel"></div><div class="knob"></div></div>
+  <div class="door r"><div class="panel"></div><div class="knob"></div></div>
+  <div class="door-ui">
+    <div class="om">॥ શ્રી ગણેશાય નમઃ ॥</div>
+    <div class="big">શુભ વિવાહ</div>
+    <div class="who">સ્નેહી શ્રી, આપ તથા આપનો પરિવાર</div>
+    <button class="knock" id="knock">દ્વાર ખોલો</button>
+  </div>
+</div>
+
+<main>
+<!-- 1 · hero -->
+<section class="night hero" id="top">
+  <div class="garland" data-drops="11"></div>
+  <svg class="mandala" id="mandala" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+  <img class="paint sprig l" src="assets/marigold.png" alt="">
+  <img class="paint sprig r" src="assets/jasmine.png" alt="">
+  <img class="paint banana l" src="assets/banana.png" alt="" data-speed=".12">
+  <img class="paint banana r" src="assets/banana.png" alt="" data-speed=".12">
+  <div class="pond" aria-hidden="true"><i style="left:22%"></i><img src="assets/lotus1.png" alt="" style="left:20%"><i style="left:48%;animation-delay:-1.2s"></i><img src="assets/lotus4.png" alt="" style="left:46%;animation-delay:-1.2s;width:min(78px,17vw)"><i style="left:72%;animation-delay:-2.2s"></i><img src="assets/lotus0.png" alt="" style="left:70%;animation-delay:-2.2s"></div>
+  <div class="wrap">
+    <div class="halo"><img src="assets/ganesha.png" alt="શ્રી ગણેશ"></div>
+    <div class="om">॥ શ્રી ગણેશાય નમઃ ॥</div>
+    <h1 class="title"><span>શુભ</span><span>વિવાહ</span></h1>
+    <div class="pairs">
+      <div class="pair rv from-l"><div class="b">ચિ. રિધમબા</div><div class="s">સંગ</div><div class="g">ચિ. ગૌરવસિંહ</div><div class="d">રવિવાર, તા. ૨૪-૦૧-૨૦૨૭</div></div>
+      <div class="amp"></div>
+      <div class="pair rv from-r"><div class="g">ચિ. સાવનસિંહ</div><div class="s">સંગ</div><div class="b">ચિ. ઉપાસનાબા</div><div class="d">મંગળવાર, તા. ૨૬-૦૧-૨૦૨૭</div></div>
+    </div>
+    <a class="scrollhint" href="#invite">આગળ જુઓ<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  </div>
+</section>
+
+<!-- 2 · invitation letter + countdown -->
+<section class="day" id="invite">
+  <div class="wrap">
+    <div class="invoc rv">॥ શ્રી મહાકાળી માતાય નમઃ ॥ &nbsp; ॥ શ્રી યોગેશ્વરો વિજયતેત્રામ ॥</div>
+    <svg class="kalash rv zoom" viewBox="0 0 64 70" aria-hidden="true"><g><path d="M20 22Q32 4 44 22" fill="#3F7A3A"/><path d="M24 22Q16 10 8 14Q14 22 24 22ZM40 22Q48 10 56 14Q50 22 40 22Z" fill="#5B8F45"/><circle cx="32" cy="14" r="7" fill="#C98A3A"/><path d="M12 30H52Q56 58 32 66Q8 58 12 30Z" fill="#E07A0E"/><path d="M12 30H52" stroke="#B8862E" stroke-width="3"/><path d="M14 42H50" stroke="#F4D06A" stroke-width="1.5" stroke-dasharray="3 3"/><text x="32" y="56" text-anchor="middle" font-size="11" fill="#FBF6EC" font-family="serif">ॐ</text></g></svg>
+    <h2 class="rv">સ્નેહી શ્રી,</h2>
+    <p class="letter rv">એતાન શ્રી ગામ <b>વડીયા</b>થી લી. સુબાબા તથા જેસંગભાઈ મશરૂભાઈ ચાવડાના <b class="jm">જય માતાજી</b> વાંચશોજી.<br>સહર્ષ ખુશાલી સાથ જણાવાનું કે અમારા કુળદેવીશ્રી <b>મહાકાળી માતાજી</b>ની અસીમ કૃપાથી આપને આમંત્રણ પાઠવીએ છીએ.</p>
+    <p class="letter rv" style="font-weight:700;color:var(--emerald)">તો આ શુભ અવસરે આપ સહ કુટુંબ પધારી અમારી શોભામાં અભિવૃદ્ધી કરશોજી.</p>
+    <div class="countlab rv">શુભ લગ્નને હવે બાકી</div>
+    <div class="count rv">
+      <div><b id="cd">--</b><span>દિવસ</span></div><div><b id="ch">--</b><span>કલાક</span></div><div><b id="cm">--</b><span>મિનિટ</span></div><div><b id="cs">--</b><span>સેકન્ડ</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · wedding one -->
+<section class="night wed" id="wed1">
+  <div class="garland" data-drops="9"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">શુભ લગ્ન</div>
+    <div class="stage">
+      <div class="person bride rv from-l"><div class="who">ચિ. રિધમબા</div><div class="par">અ.સૌ. ભાવનાબેન તથા શ્રી અશોકભાઈ જેશંગભાઈ ચાવડાની સુપુત્રી</div></div>
+      <svg class="knot" viewBox="0 0 56 120" aria-hidden="true"><path class="th" d="M28 0C10 30 46 40 28 60S10 90 28 120" fill="none" stroke="#C0141F" stroke-width="3"/><path class="th" d="M28 0C46 30 10 40 28 60S46 90 28 120" fill="none" stroke="#E3A72F" stroke-width="2"/><path class="heart" d="M28 70C16 60 18 50 24 50C27 50 28 53 28 54C28 53 29 50 32 50C38 50 40 60 28 70Z" fill="#F28AB4"/></svg>
+      <div class="person groom rv from-r"><div class="who">ચિ. ગૌરવસિંહ</div><div class="par">કાનપર (હાલ ભાવનગર) નિવાસી અ.સૌ. મંજુલાબેન તથા શ્રી કરણભાઈ નારશંગભાઈ મોરીના સુપુત્ર</div></div>
+    </div>
+    <div class="bigdate rv zoom"><div class="side">રવિવાર<br>સંવત ૨૦૮૩</div><div class="n">૨૪</div><div class="side">૦૧ · ૨૦૨૭<br>મહા વદ ૨</div></div>
+    <div class="times">
+      <div class="rv" style="--d:.1s"><div class="l">જાન આગમન</div><div class="v">બપોરે ૩-૦૦ કલાકે</div></div>
+      <div class="rv" style="--d:.25s"><div class="l">હસ્ત મેળાપ</div><div class="v">સાંજે ૭-૩૦ કલાકે</div></div>
+    </div>
+    <div class="place rv"><div class="l">શુભ સ્થળ</div><div class="v">બંધન પાર્ટી પ્લોટ</div><div class="a">ભાવનગર-રાજકોટ રોડ, મરજીહોલની સામે, સિહોર.</div></div>
+    <div class="btns rv">
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bandhan%20Party%20Plot%20Sihor%20Bhavnagar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>નકશો</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E0%AA%9A%E0%AA%BF.%20%E0%AA%B0%E0%AA%BF%E0%AA%A7%E0%AA%AE%E0%AA%AC%E0%AA%BE%20%E0%AA%B8%E0%AA%82%E0%AA%97%20%E0%AA%9A%E0%AA%BF.%20%E0%AA%97%E0%AB%8C%E0%AA%B0%E0%AA%B5%E0%AA%B8%E0%AA%BF%E0%AA%82%E0%AA%B9%20-%20%E0%AA%B6%E0%AB%81%E0%AA%AD%20%E0%AA%B2%E0%AA%97%E0%AB%8D%E0%AA%A8&dates=20270124T093000Z/20270124T163000Z&location=Bandhan%20Party%20Plot%2C%20Bhavnagar-Rajkot%20Road%2C%20Sihor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>કેલેન્ડરમાં ઉમેરો</a>
+    </div>
+    <div class="walk" style="--dir:-1" aria-hidden="true"><img src="assets/procession.png" alt=""></div>
+  </div>
+</section>
+
+<!-- 4 · wedding two -->
+<section class="night wed" id="wed2" style="background:radial-gradient(ellipse at 50% 0,#5A0B36,#2A0418 72%)">
+  <div class="garland" data-drops="9"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">તેમજ · શુભ લગ્ન</div>
+    <div class="stage">
+      <div class="person groom rv from-l"><div class="who">ચિ. સાવનસિંહ</div><div class="par">અ.સૌ. રેખાબેન તથા શ્રી ભાવશંગભાઈ જેશંગભાઈ ચાવડાના સુપુત્ર</div></div>
+      <svg class="knot" viewBox="0 0 56 120" aria-hidden="true"><path class="th" d="M28 0C10 30 46 40 28 60S10 90 28 120" fill="none" stroke="#C0141F" stroke-width="3"/><path class="th" d="M28 0C46 30 10 40 28 60S46 90 28 120" fill="none" stroke="#E3A72F" stroke-width="2"/><path class="heart" d="M28 70C16 60 18 50 24 50C27 50 28 53 28 54C28 53 29 50 32 50C38 50 40 60 28 70Z" fill="#F28AB4"/></svg>
+      <div class="person bride rv from-r"><div class="who">ચિ. ઉપાસનાબા</div><div class="par">વરતેજ નિવાસી અ.સૌ. ધોળીબેન તથા શ્રી જેસંગભાઈ ભવાનભાઈ પરમારની સુપુત્રી</div></div>
+    </div>
+    <div class="bigdate rv zoom"><div class="side">મંગળવાર<br>સંવત ૨૦૮૩</div><div class="n">૨૬</div><div class="side">૦૧ · ૨૦૨૭<br>મહા વદ ૫</div></div>
+    <div class="times">
+      <div class="rv" style="--d:.1s"><div class="l">જાન પ્રસ્થાન</div><div class="v">સાંજે ૬-૦૦ કલાકે</div></div>
+      <div class="rv" style="--d:.25s"><div class="l">હસ્ત મેળાપ</div><div class="v">રાત્રે ૭-૩૦ કલાકે</div></div>
+    </div>
+    <div class="place rv"><div class="l">લગ્ન સ્થળ</div><div class="v">પરમાર જેસંગભાઈ ભવાનભાઈ</div><div class="a">મુ. વરતેજ, તા. જિ. ભાવનગર.</div></div>
+    <div class="btns rv">
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Vartej%20Bhavnagar%20Gujarat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>નકશો</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E0%AA%9A%E0%AA%BF.%20%E0%AA%B8%E0%AA%BE%E0%AA%B5%E0%AA%A8%E0%AA%B8%E0%AA%BF%E0%AA%82%E0%AA%B9%20%E0%AA%B8%E0%AA%82%E0%AA%97%20%E0%AA%9A%E0%AA%BF.%20%E0%AA%89%E0%AA%AA%E0%AA%BE%E0%AA%B8%E0%AA%A8%E0%AA%BE%E0%AA%AC%E0%AA%BE%20-%20%E0%AA%B6%E0%AB%81%E0%AA%AD%20%E0%AA%B2%E0%AA%97%E0%AB%8D%E0%AA%A8&dates=20270126T123000Z/20270126T163000Z&location=Vartej%2C%20Bhavnagar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>કેલેન્ડરમાં ઉમેરો</a>
+    </div>
+    <div class="walk mirror" style="--dir:1" aria-hidden="true"><img src="assets/procession.png" alt=""></div>
+  </div>
+</section>
+
+<!-- 5 · ceremonies -->
+<section class="day" id="events">
+  <img class="drift" src="assets/lotus2.png" alt="" style="left:4%;animation-duration:22s">
+  <img class="drift" src="assets/lotus3.png" alt="" style="left:78%;animation-duration:28s;animation-delay:-9s">
+  <img class="drift" src="assets/lotus1.png" alt="" style="left:44%;animation-duration:25s;animation-delay:-16s">
+  <div class="wrap">
+    <h2 class="rv">માંગલીક પ્રસંગો</h2>
+    <svg class="orn rv" viewBox="0 0 120 14" aria-hidden="true"><path d="M2 7H46M74 7H118" stroke="#B8862E" stroke-width=".8"/><path d="M60 1Q64 7 60 13Q56 7 60 1ZM50 7Q55 3 59 7Q55 11 50 7ZM70 7Q65 3 61 7Q65 11 70 7Z" fill="#B8862E"/></svg>
+    <div class="tl" id="tl">
+      <div class="grow" id="grow"></div>
+      <div class="ev rv"><div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="dhol"><ellipse cx="9" cy="20" rx="5" ry="11" fill="#B8155A"/><rect x="9" y="9" width="22" height="22" fill="#E07A0E"/><ellipse cx="31" cy="20" rx="5" ry="11" fill="#F4C46A"/><path d="M9 9L31 31M9 31L31 9" stroke="#FFF4E0" stroke-width="1.2"/></g></svg></div><div><h3>લગ્ન ગીત</h3><div class="when">શુક્રવાર, ૨૨-૦૧-૨૦૨૭ · સાંજે ૮-૦૦ કલાકે</div><div class="where">અમારા નિવાસ સ્થાને</div></div></div>
+      <div class="ev rv"><div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="mandap"><path d="M4 14Q20 2 36 14Z" fill="#B8155A"/><path d="M4 14H36" stroke="#E3A72F" stroke-width="2"/><path d="M8 14V36M32 14V36M16 14V36M24 14V36" stroke="#0F5A43" stroke-width="2"/><path d="M8 18Q12 22 16 18Q20 22 24 18Q28 22 32 18" fill="none" stroke="#F4A51C" stroke-width="2"/><path d="M4 36H36" stroke="#B8862E" stroke-width="2"/></g></svg></div><div><h3>મંડપ મુહૂર્ત</h3><div class="when">શનિવાર, ૨૩-૦૧-૨૦૨૭ · બપોરે ૩-૦૦ કલાકે</div><div class="where">બંધન પાર્ટી પ્લોટ, સિહોર.</div></div></div>
+      <div class="ev rv"><div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="dl"><rect x="18.5" y="4" width="3" height="30" rx="1.5" fill="#B8155A"/><rect x="18" y="8" width="4" height="3" fill="#F4A51C"/></g><g class="dr"><rect x="18.5" y="4" width="3" height="30" rx="1.5" fill="#0F5A43"/><rect x="18" y="8" width="4" height="3" fill="#F4A51C"/></g></svg></div><div><h3>રાસ ગરબા</h3><div class="when">શનિવાર, ૨૩-૦૧-૨૦૨૭ · રાત્રે ૯-૦૦ કલાકે</div><div class="where">બંધન પાર્ટી પ્લોટ, સિહોર.</div></div></div>
+      <div class="ev rv"><div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 26H34Q31 36 20 36Q9 36 6 26Z" fill="#B5541C"/><path class="flame" d="M20 6Q26 16 20 24Q14 16 20 6Z" fill="#F4A51C"/><path d="M20 14Q22 19 20 23Q18 19 20 14Z" fill="#FFF3C4"/></svg></div><div><h3>ભોજન સમારંભ</h3><div class="when">રવિવાર, ૨૪-૦૧-૨૦૨૭ · સાંજે ૬-૦૦ કલાકે</div><div class="where">બંધન પાર્ટી પ્લોટ, સિહોર.</div><div class="note">ચિ. રિધમબા તથા ચિ. સાવનસિંહના શુભ લગ્ન પ્રસંગે યોજેલ ભોજન સમારંભમાં આપશ્રીને તા. ૨૪-૦૧-૨૦૨૭, રવિવાર, સાંજે ૬-૦૦ કલાકે જમવા પધારવા અમારૂ ભાવભર્યુ આમંત્રણ છે.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · tahuko -->
+<section class="night" id="tahuko" style="padding-block:150px 110px">
+  <img class="paint parrot" src="assets/parrot.png" alt="">
+  <svg class="bfly" style="offset-path:path('M-40 120 C 120 20, 260 220, 420 80 S 700 160, 900 40')" viewBox="0 0 34 34" aria-hidden="true"><path class="w1" d="M17 17C8 4 0 10 4 18C6 22 12 22 17 17Z" fill="#F28AB4"/><path class="w2" d="M17 17C26 4 34 10 30 18C28 22 22 22 17 17Z" fill="#F4A51C"/><rect x="16" y="10" width="2" height="16" rx="1" fill="#2B1420"/></svg>
+  <svg class="bfly" style="offset-path:path('M900 300 C 700 160, 520 360, 300 220 S 80 300, -60 160');animation-duration:18s" viewBox="0 0 34 34" aria-hidden="true"><path class="w1" d="M17 17C8 4 0 10 4 18C6 22 12 22 17 17Z" fill="#EBC774"/><path class="w2" d="M17 17C26 4 34 10 30 18C28 22 22 22 17 17Z" fill="#F28AB4"/><rect x="16" y="10" width="2" height="16" rx="1" fill="#2B1420"/></svg>
+  <div class="wrap">
+    <h2 class="rv">ટહુકો</h2>
+    <p class="quote" id="quote">રંગ છે મહેંદીનો, સુર છે શરણાઈનો, શોર છે ઢોલનો, ઉત્સાહ છે અમારા ફોઈ અને કાકાના લગ્નનો અને હરખ છે આપના આગમનનો...</p>
+    <div class="kids rv">– મનસ્વી, ભાગ્યશ્રી, રાજન<br>તુલસી ક્યારો : રુચિતા, સ્વીટી.</div>
+  </div>
+</section>
+
+<!-- 7 · blessings + family -->
+<section class="day" id="family" style="padding-bottom:150px">
+  <div class="pond" aria-hidden="true"><i style="left:14%"></i><img src="assets/lotus3.png" alt="" style="left:12%"><i style="left:44%;animation-delay:-1.5s"></i><img src="assets/lotus1.png" alt="" style="left:42%;animation-delay:-1.5s"><i style="left:76%;animation-delay:-2.6s"></i><img src="assets/lotus2.png" alt="" style="left:74%;animation-delay:-2.6s"></div>
+  <div class="wrap">
+    <h2 class="rv">અંતરીક્ષ શુભાશીષ</h2>
+    <div class="diyarow rv" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><path d="M6 26H34Q31 36 20 36Q9 36 6 26Z" fill="#B5541C"/><path class="flame" d="M20 6Q26 16 20 24Q14 16 20 6Z" fill="#F4A51C"/></svg>
+      <svg viewBox="0 0 40 40"><path d="M6 26H34Q31 36 20 36Q9 36 6 26Z" fill="#B5541C"/><path class="flame" style="animation-delay:-.3s" d="M20 6Q26 16 20 24Q14 16 20 6Z" fill="#F4A51C"/></svg>
+      <svg viewBox="0 0 40 40"><path d="M6 26H34Q31 36 20 36Q9 36 6 26Z" fill="#B5541C"/><path class="flame" style="animation-delay:-.6s" d="M20 6Q26 16 20 24Q14 16 20 6Z" fill="#F4A51C"/></svg>
+    </div>
+    <div class="names one stagger">
+      <span>સ્વ. સુબાબા જેશંગભાઈ ચાવડા</span><span>સ્વ. રાજેન્દ્રસિંહ રૂપશંગભાઈ ચાવડા</span><span>સ્વ. રામશંગભાઈ મશરૂભાઈ ચાવડા</span><span>સ્વ. ભગવાનભાઈ મશરૂભાઈ ચાવડા</span><span>સ્વ. જોરશંગભાઈ રામશંગભાઈ ચાવડા</span><span>સ્વ. બનેશંગભાઈ રામશંગભાઈ ચાવડા</span><span>સ્વ. પ્રતાપભાઈ રામશંગભાઈ ચાવડા</span>
+    </div>
+    <div class="card rv"><h3>લી. સ્નેહાધીન</h3>
+      <div class="names stagger">
+        <span>શ્રી ભુપતભાઈ રામશંગભાઈ ચાવડા</span><span>શ્રી ભાવશંગભાઈ જેશંગભાઈ ચાવડા</span><span>શ્રી ઉદેશંગભાઈ જેશંગભાઈ ચાવડા</span><span>શ્રી ધીરૂભાઈ ભગવાનભાઈ ચાવડા</span><span>શ્રી ભરતભાઈ જેશંગભાઈ ચાવડા</span><span>શ્રી મનુભાઈ જેશંગભાઈ ચાવડા</span><span>શ્રી રૂપશંગભાઈ જેશંગભાઈ ચાવડા</span><span>શ્રી અશોકભાઈ જેશંગભાઈ ચાવડા</span>
+      </div>
+    </div>
+    <div class="card rv"><h3>દર્શનાભિલાષી</h3>
+      <div class="names stagger">
+        <span>અજયભાઈ જોરશંગભાઈ ચાવડા</span><span>જયરાજભાઈ પ્રતાપભાઈ ચાવડા</span><span>સુજીતભાઈ જોરશંગભાઈ ચાવડા</span><span>વૈભવભાઈ ઉદેશંગભાઈ ચાવડા</span><span>દિલીપભાઈ બનેશંગભાઈ ચાવડા</span><span>કેયુરભાઈ ધીરૂભાઈ ચાવડા</span><span>ધર્મેન્દ્રભાઈ ભુપતભાઈ ચાવડા</span><span>શક્તિસિંહ ભાવશંગભાઈ ચાવડા</span><span>વિક્રમભાઈ ભુપતભાઈ ચાવડા</span><span>રવિરાજ અશોકભાઈ ચાવડા</span><span>વિજયભાઈ બનેશંગભાઈ ચાવડા</span><span>હરદીપ ભરતભાઈ ચાવડા</span><span>પ્રભાતભાઈ ઉદેશંગભાઈ ચાવડા</span><span>ચિરાગ ધીરૂભાઈ ચાવડા</span><span>યુવરાજભાઈ પ્રતાપભાઈ ચાવડા</span><span>વિરેન મનુભાઈ ચાવડા</span><span style="grid-column:1/-1">યુગરાજ પ્રભાતભાઈ ચાવડા</span>
+      </div>
+    </div>
+    <div class="card rv"><h3>મોસાળ પક્ષ</h3>
+      <div class="two">
+        <div><div class="l">રિધમબા</div>પરમાર રણજીતસિંહ મુળુભાઈ<br>પરમાર વિક્રમસિંહ ગેમલભાઈ<br><span class="muted">મુ. નવાગામ (કનીવાવ)</span></div>
+        <div><div class="l">સાવનસિંહ</div>ચૌહાણ દિપશંગભાઈ રણછોડભાઈ<br>ચૌહાણ અભેશંગભાઈ રણછોડભાઈ<br><span class="muted">મુ. દેવગાણા</span></div>
+      </div>
+    </div>
+    <div class="card rv"><h3>ભાણેજ પક્ષ</h3>
+      <div class="names stagger">
+        <span>પઢીયાર હરેશભાઈ જોરશંગભાઈ</span><span>પઢીયાર ઘનશ્યામભાઈ જોરશંગભાઈ</span><span>વૈદિક પ્રભાતભાઈ સોલંકી</span><span>આરવ ભદ્રેશભાઈ રાઠોડ</span><span style="grid-column:1/-1">રાજવીર સંજયભાઈ ડોડીયા</span><span style="grid-column:1/-1" class="muted">તન્વી, વિરા, અનન્યા, હેતાર્થી, જયતી</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · finale -->
+<section class="night finale" id="end">
+  <div class="garland" data-drops="11"></div>
+  <img class="paint banana l" src="assets/banana.png" alt="" data-speed=".1">
+  <img class="paint banana r" src="assets/banana.png" alt="" data-speed=".1">
+  <div class="wrap">
+    <div class="eyebrow rv">નિમંત્રક</div>
+    <h2 class="rv" style="margin-top:10px">શ્રી જેશંગભાઈ મશરૂભાઈ ચાવડા</h2>
+    <p class="rv" style="font:500 16px/1.6 var(--f-body);margin:10px 0 0">મુ. વડીયા, તા. સિહોર, જી. ભાવનગર.<br>મો. <span class="phone">૯૪૨૬૯૮૭૫૭૪</span></p>
+    <div class="place rv" style="margin-top:26px"><div class="l">શુભ સ્થળ</div><div class="v">બંધન પાર્ટી પ્લોટ</div><div class="a">ભાવનગર-રાજકોટ રોડ, મરજીહોલની સામે, સિહોર.</div></div>
+    <button class="shower rv" id="shower">પુષ્પ વર્ષા કરો</button>
+    <div class="btns rv"><a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp પર મોકલો</a></div>
+    <div class="foot rv"><b style="color:var(--rani-lt)">શુભેચ્છક</b><br>સીતારામ સ્ટુડીયો-સિહોર • બંધન પાર્ટી પ્લોટ-સિહોર</div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+  /* mandala */
+  (function(){
+    let s='';
+    const ring=(n,r0,r1,w,col,op)=>{for(let i=0;i<n;i++){const a=i*360/n;s+=`<path transform="rotate(${a})" d="M0 ${-r0}Q${w} ${-(r0+r1)/2} 0 ${-r1}Q${-w} ${-(r0+r1)/2} 0 ${-r0}Z" fill="${col}" opacity="${op}"/>`}};
+    ring(12,10,34,7,'#EBC774',.9); ring(24,36,62,6,'#F28AB4',.7); ring(36,64,86,4,'#EBC774',.8); ring(48,88,99,2.4,'#F4A51C',.8);
+    s+='<circle r="8" fill="#EBC774"/><circle r="35" fill="none" stroke="#EBC774" stroke-width=".6"/><circle r="63" fill="none" stroke="#EBC774" stroke-width=".6"/><circle r="87" fill="none" stroke="#EBC774" stroke-width=".6"/>';
+    $('#mandala').innerHTML=s;
+  })();
+
+  /* garlands */
+  $$('.garland').forEach(g=>{
+    const n=+g.dataset.drops; g.innerHTML='<div class="rope"></div>';
+    for(let i=0;i<n;i++){const d=document.createElement('div');d.className='drop';d.style.left=(4+i*92/(n-1))+'%';d.style.height=((i%2?70:44)+(i%3)*10)+'px';d.style.animationDelay=(-i*.45)+'s';g.appendChild(d)}
+  });
+
+  /* quote words + staggered names */
+  const q=$('#quote'); q.innerHTML=q.textContent.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ');
+  $$('.stagger').forEach(n=>[...n.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+
+  /* reveal on scroll: hide only what is still below the fold */
+  const targets=[...$$('.rv'),q,...$$('.stagger'),...$$('.knot')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  let armed=false;
+  function arm(){
+    if(armed)return; armed=true;
+    targets.forEach(t=>{const r=t.getBoundingClientRect();if(!reduce.matches&&r.top>innerHeight*.92){if(!t.classList.contains('knot'))t.classList.add('pre');io.observe(t)}else t.classList.add('on')});
+  }
+
+  /* scroll progress + timeline */
+  const prog=$('#prog'),tl=$('#tl'),grow=$('#grow');
+  function onScroll(){
+    const h=document.documentElement.scrollHeight-innerHeight; prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;
+    const r=tl.getBoundingClientRect(); const p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));
+    grow.style.setProperty('--p',reduce.matches?1:p.toFixed(3));
+  }
+  const walks=$$('.walk'), par=$$('[data-speed]');
+  function motion(){
+    if(reduce.matches)return;
+    walks.forEach(w=>{const r=w.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.75)));w.style.setProperty('--w',p.toFixed(3))});
+    par.forEach(e=>{const r=e.parentElement.getBoundingClientRect();e.style.transform=`translateY(${((r.top+r.height/2-innerHeight/2)*+e.dataset.speed).toFixed(1)}px)`});
+  }
+  addEventListener('scroll',()=>{onScroll();motion()},{passive:true});
+
+  /* countdown to 24-01-2027 19:30 IST */
+  const target=Date.UTC(2027,0,24,14,0,0);
+  const els={d:$('#cd'),h:$('#ch'),m:$('#cm'),s:$('#cs')};
+  const gu=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'૦૧૨૩૪૫૬૭૮૯'[d]);
+  function cd(){
+    const t=Math.max(0,target-Date.now())/1000;
+    const v={d:Math.floor(t/86400),h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:Math.floor(t%60)};
+    for(const k in v){const txt=gu(v[k]);if(els[k].textContent!==txt){els[k].textContent=txt;if(!reduce.matches){els[k].classList.remove('tick');void els[k].offsetWidth;els[k].classList.add('tick')}}}
+  }
+  cd(); setInterval(cd,1000);
+
+  /* WhatsApp */
+  const msg='શુભ વિવાહ – ચિ. રિધમબા સંગ ચિ. ગૌરવસિંહ (૨૪-૦૧-૨૦૨૭) તથા ચિ. સાવનસિંહ સંગ ચિ. ઉપાસનાબા (૨૬-૦૧-૨૦૨૭). ચાવડા પરિવાર, મુ. વડીયા તરફથી આપને ભાવભર્યું આમંત્રણ.';
+  $('#wa').href='https://wa.me/?text='+encodeURIComponent(msg+' '+location.href.split('#')[0]);
+
+  /* particles: petals, sky lanterns, bursts */
+  const cv=$('#fx'),cx=cv.getContext('2d'); let W,H,dpr;
+  function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr}
+  size(); addEventListener('resize',size);
+  const cols=['#F4A51C','#E0267A','#FFD27A','#FFF3DD','#E07A0E','#F28AB4'];
+  const petals=[],lanterns=[],burst=[];
+  for(let i=0;i<30;i++)petals.push({x:Math.random(),y:Math.random(),s:5+Math.random()*7,v:.0005+Math.random()*.0009,r:Math.random()*6,vr:(Math.random()-.5)*.04,sw:Math.random()*6,c:cols[i%cols.length]});
+  for(let i=0;i<9;i++)lanterns.push({x:Math.random(),y:Math.random()*1.2,s:8+Math.random()*8,v:.0003+Math.random()*.0004,ph:Math.random()*6});
+  function drawPetal(p,x,y,a){cx.save();cx.translate(x,y);cx.rotate(p.r);cx.globalAlpha=a;cx.fillStyle=p.c;cx.beginPath();cx.ellipse(0,0,p.s*dpr*.45,p.s*dpr,0,0,Math.PI*2);cx.fill();cx.restore()}
+  function drawLantern(l){
+    const x=(l.x+Math.sin(l.ph)*.015)*W,y=l.y*H,s=l.s*dpr;
+    const g=cx.createRadialGradient(x,y,0,x,y,s*3);g.addColorStop(0,'rgba(255,190,90,.4)');g.addColorStop(1,'rgba(255,190,90,0)');
+    cx.globalAlpha=.85;cx.fillStyle=g;cx.beginPath();cx.arc(x,y,s*3,0,7);cx.fill();
+    cx.fillStyle='#FFB547';cx.beginPath();cx.moveTo(x-s*.6,y-s);cx.lineTo(x+s*.6,y-s);cx.lineTo(x+s*.45,y+s);cx.lineTo(x-s*.45,y+s);cx.closePath();cx.fill();
+    cx.fillStyle='#FFF1C2';cx.fillRect(x-s*.2,y+s*.2,s*.4,s*.6);cx.globalAlpha=1;
+  }
+  function frame(still){
+    cx.clearRect(0,0,W,H);
+    for(const l of lanterns){if(!still){l.y-=l.v;l.ph+=.01;if(l.y<-.1){l.y=1.1;l.x=Math.random()}}drawLantern(l)}
+    for(const p of petals){if(!still){p.y+=p.v;p.r+=p.vr;p.sw+=.02;if(p.y>1.05){p.y=-.05;p.x=Math.random()}}drawPetal(p,(p.x+Math.sin(p.sw)*.02)*W,p.y*H,.85)}
+    for(let i=burst.length-1;i>=0;i--){const b=burst[i];b.x+=b.vx;b.y+=b.vy;b.vy+=.12*dpr;b.r+=b.vr;b.life-=.008;if(b.life<=0){burst.splice(i,1);continue}drawPetal(b,b.x,b.y,Math.min(1,b.life*1.5))}
+  }
+  let raf=null; function loop(){frame(false);raf=requestAnimationFrame(loop)}
+  function setMotion(){if(raf)cancelAnimationFrame(raf);raf=null;if(reduce.matches)frame(true);else loop()}
+  reduce.addEventListener('change',setMotion); setMotion();
+  function pop(n,ox,oy){if(reduce.matches)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=(3+Math.random()*7)*dpr;burst.push({x:ox*dpr,y:oy*dpr,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-5*dpr,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],life:1})}}
+  $('#shower').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();pop(140,r.left+r.width/2,r.top);setTimeout(()=>pop(90,innerWidth*.2,innerHeight*.3),250);setTimeout(()=>pop(90,innerWidth*.8,innerHeight*.3),450)});
+
+  /* doors */
+  const tune=$('#tune'),mb=$('#music');tune.volume=.7;
+  function setBtn(){const on=!tune.paused;mb.classList.toggle('on',on);mb.setAttribute('aria-pressed',on)}
+  function play(){tune.play().then(setBtn).catch(setBtn)}
+  mb.addEventListener('click',()=>{if(tune.paused)play();else{tune.pause();setBtn()}});
+  tune.addEventListener('pause',setBtn);tune.addEventListener('play',setBtn);
+  const doors=$('#doors');
+  function openDoors(){if(doors.classList.contains('open'))return;play();doors.classList.add('open');document.body.classList.remove('locked');pop(160,innerWidth/2,innerHeight*.45);setTimeout(arm,300)}
+  if(location.hash==='#open'){doors.style.display='none';arm()}else{document.body.classList.add('locked')}
+  $('#knock').addEventListener('click',openDoors);
+  let fired=0;
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!fired){fired=1;[0,500,1000,1600,2300].forEach((t,k)=>setTimeout(()=>pop(70,innerWidth*(.2+.6*Math.random()),innerHeight*(.15+.3*Math.random())),t))}}),{threshold:.4}).observe($('#end'));
+  motion();
+  onScroll();
+})();
+</script>
+
+</html>
