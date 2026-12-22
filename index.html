@@ -248,20 +248,51 @@ h2{font-weight:800;font-size:clamp(30px,8vw,40px);line-height:1.25}
 .phone{user-select:all;font-weight:700}
 .foot{margin-top:34px;font:500 14px/1.6 var(--f-body);opacity:.85}
 
-@media (max-width:440px){
-  .pairs{grid-template-columns:1fr}.amp{height:1px;width:60%;justify-self:center;background:linear-gradient(90deg,transparent,var(--gold-lt),transparent)}
-  .wed .stage{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:4px}
-  .knot{width:34px;height:96px}
-  .person{padding:18px 8px 14px;border-radius:80px 80px 14px 14px}
-  .person .who{font-size:clamp(17px,5.2vw,22px)}
-  .person .par{font-size:11.5px;line-height:1.45}
-  .bigdate{gap:10px}.bigdate .side{font-size:13px}
-  .times .v{font-size:15px}
-  section{padding-block:70px}
-  .hero{padding-top:110px}
-  .banana{width:34vw;opacity:.85}
-  .sprig{width:22vw}
-  .names,.two{grid-template-columns:1fr}
+@media (max-width:600px){
+  /* phone-first: large readable type, full-width blocks */
+  section{padding-block:76px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  h2{font-size:38px}
+  .eyebrow{font-size:16px}
+  .hero{padding-top:120px;padding-bottom:150px}
+  .halo{width:190px;height:190px}.halo img{width:150px}
+  .hero .om,.invoc{font-size:17px}
+  .title{font-size:76px}
+  .pairs{grid-template-columns:1fr;gap:18px}
+  .amp{height:1px;width:60%;justify-self:center;background:linear-gradient(90deg,transparent,var(--gold-lt),transparent)}
+  .pair .g,.pair .b{font-size:30px}
+  .pair .s{font-size:20px}
+  .pair .d{font-size:16px;padding:8px 14px 6px}
+  .scrollhint{font-size:15px}
+  .letter{font-size:19px;line-height:1.9}
+  .kalash{width:100px;height:108px}
+  .countlab{font-size:18px}
+  .count{gap:8px}.count b{font-size:38px}.count span{font-size:14px}
+  .wed .stage{grid-template-columns:1fr;gap:0;justify-items:center}
+  .person{width:100%;padding:24px 16px 20px;border-radius:200px 200px 22px 22px/90px 90px 22px 22px}
+  .person .who{font-size:34px}
+  .person .par{font-size:16px;line-height:1.55}
+  .knot{width:56px;height:96px;margin:-6px 0}
+  .bigdate{gap:12px;margin-top:28px}.bigdate .n{font-size:104px}.bigdate .side{font-size:16px}
+  .times{gap:10px}.times .l{font-size:15px}.times .v{font-size:19px}
+  .place .l{font-size:15px}.place .v{font-size:25px}.place .a{font-size:17px}
+  .btn{font-size:17px;padding:15px 22px}.btn svg{width:19px;height:19px}
+  .walk{width:92vw}
+  .tl{gap:30px}.tl::before,.tl .grow{left:35px}
+  .ev{grid-template-columns:72px minmax(0,1fr)}.ico{width:72px;height:72px}.ico svg{width:46px;height:46px}
+  .ev h3{font-size:26px}.ev .when{font-size:17px}.ev .where{font-size:16px}.ev .note{font-size:16.5px}
+  .quote{font-size:25px}.kids{font-size:17px}
+  .parrot{width:120px;top:20px}
+  .names{grid-template-columns:1fr;font-size:18px;gap:8px}
+  .card{padding:22px 18px}.card h3{font-size:25px}
+  .two{grid-template-columns:1fr;gap:16px}.two .l{font-size:17px}.two > div{font-size:17px}
+  .diyarow svg{width:52px;height:52px}
+  .finale p{font-size:18px!important}
+  .shower{font-size:19px;padding:18px 30px}
+  .foot{font-size:16.5px}
+  .banana{width:36vw;opacity:.85}
+  .sprig{width:24vw}
+  .music{width:58px;height:58px}
+  .door-ui .om{font-size:17px}.door-ui .who{font-size:19px}.knock{font-size:19px;padding:18px 34px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -560,7 +591,9 @@ h2{font-weight:800;font-size:clamp(30px,8vw,40px);line-height:1.25}
   tune.addEventListener('pause',setBtn);tune.addEventListener('play',setBtn);
   const doors=$('#doors');
   function openDoors(){if(doors.classList.contains('open'))return;play();doors.classList.add('open');document.body.classList.remove('locked');pop(160,innerWidth/2,innerHeight*.45);setTimeout(arm,300)}
-  if(location.hash==='#open'){doors.style.display='none';arm()}else{document.body.classList.add('locked')}
+  if(location.hash==='#open'){doors.style.display='none';arm()}else{document.body.classList.add('locked');setTimeout(openDoors,2000)}
+  const firstTouch=()=>{if(tune.paused)play();['pointerdown','touchend','keydown'].forEach(ev=>removeEventListener(ev,firstTouch,true))};
+  ['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,firstTouch,true));
   $('#knock').addEventListener('click',openDoors);
   let fired=0;
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!fired){fired=1;[0,500,1000,1600,2300].forEach((t,k)=>setTimeout(()=>pop(70,innerWidth*(.2+.6*Math.random()),innerHeight*(.15+.3*Math.random())),t))}}),{threshold:.4}).observe($('#end'));
